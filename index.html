@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>血雨神社</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #390909, #080303 65%);
+  color: #d8c5a6;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  text-align: center;
+  line-height: 1.9;
+}
+
+header, section, footer {
+  padding: 35px 18px;
+  border-bottom: 1px solid #63251f;
+}
+
+main {
+  max-width: 720px;
+  margin: auto;
+}
+
+h1 {
+  font-size: 3.5rem;
+  letter-spacing: 0.25em;
+  margin: 0;
+}
+
+h2 {
+  color: #c9a77a;
+  letter-spacing: 0.2em;
+}
+
+small {
+  color: #ad8e7d;
+}
+
+nav a {
+  color: #c9a77a;
+  margin: 8px;
+  text-decoration: none;
+}
+
+img {
+  width: min(100%, 420px);
+  border: 5px double #8c4938;
+  box-shadow: 0 0 40px #900000;
+}
+
+button {
+  font: inherit;
+  color: #e9d5b7;
+  background: #460d10;
+  border: 1px solid #a15a44;
+  padding: 12px 20px;
+  margin: 6px;
+  cursor: pointer;
+}
+
+button:active {
+  background: #a51a22;
+}
+
+input {
+  background: #170505;
+  color: #e9d5b7;
+  border: 1px solid #a15a44;
+  padding: 12px;
+  width: 180px;
+  font: inherit;
+  text-align: center;
+}
+
+output {
+  display: block;
+  font-size: 2rem;
+  color: #ed615b;
+}
+
+svg {
+  width: 200px;
+  display: block;
+  margin: auto;
+}
+
+.seal {
+  border: 4px double #a62a26;
+  color: #d34c40;
+  padding: 25px;
+  display: inline-block;
+  font-size: 2rem;
+  letter-spacing: 0.2em;
+}
+
+.rain {
+  position: fixed;
+  top: -30px;
+  width: 2px;
+  height: 25px;
+  background: #b80000;
+  opacity: 0.5;
+  pointer-events: none;
+  animation: rainfall linear forwards;
+}
+
+@keyframes rainfall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+p {
+  max-width: 32em;
+  margin: 15px auto;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<svg viewBox="0 0 200 110">
+  <g fill="#9e2721">
+    <path d="M5 8 Q100 25 195 8 L192 19 Q100 35 8 19Z
+    M20 38H180V47H20Z
+    M42 20H54V110H42Z
+    M146 20H158V110H146Z
+    M94 23H106V40H94Z"/>
+  </g>
+  <path d="M48 55 Q100 78 152 55"
+    fill="none"
+    stroke="#b39a70"
+    stroke-width="3"/>
+  <g fill="#d8c5a6">
+    <path d="M70 64l9 5-5 8 8 5-8 12-6-5 5-8-8-5Z"/>
+    <path d="M95 67l9 5-5 8 8 5-8 12-6-5 5-8-8-5Z"/>
+    <path d="M120 64l9 5-5 8 8 5-8 12-6-5 5-8-8-5Z"/>
+  </g>
+</svg>
+
+<small>黄昏と常夜の境界</small>
+
+<h1>血雨神社</h1>
+
+<small>CHISAME JINJA</small>
+
+<p>夕日は堕ち、天より紅き雨が降る。</p>
+
+<nav>
+  <a href="#god">御本殿</a>
+  <a href="#offer">御奉納</a>
+  <a href="#oracle">御神託</a>
+  <a href="#history">御由緒</a>
+  <a href="#seal">御朱印</a>
+</nav>
+
+</header>
+
+<main>
+
+<section id="god">
+
+<h2>御本殿</h2>
+
+<img src="god.jpeg"
+alt="ユーヤケコヤケ君の御神影">
+
+<h3>御祭神</h3>
+
+<h2>ユーヤケコヤケ</h2>
+
+<p>
+昼にも属さず、夜にも属さず。<br>
+紅き空の果てに鎮座するもの。
+</p>
+
+<button onclick="pray()">
+鈴を鳴らし参拝する
+</button>
+
+<p id="prayer" aria-live="polite"></p>
+
+</section>
+
+<section id="offer">
+
+<h2>血ノ御供物</h2>
+
+<p>
+紅き雫を御前に。<br>
+黄昏の御領域へ奉納する。
+</p>
+
+<small>
+画面上の架空の血を奉納する電子儀式です。
+実際の血液は必要ありません。
+</small>
+
+<p>累計奉納数</p>
+
+<output id="count">0 滴</output>
+
+<button onclick="offer(1)">一滴</button>
+<button onclick="offer(10)">十滴</button>
+<button onclick="offer(100)">百滴</button>
+<button onclick="offer(1000)">千滴</button>
+
+<p>任意の奉納数</p>
+
+<input id="amount"
+type="text"
+inputmode="numeric"
+placeholder="奉納する雫の数">
+
+<button onclick="customOffer()">奉納する</button>
+
+<p id="receipt" aria-live="polite"></p>
+
+</section>
+
+<section id="oracle">
+
+<h2>御神託</h2>
+
+<button onclick="oracle()">
+御言葉を拝受する
+</button>
+
+<p id="message" aria-live="polite"></p>
+
+<h2>御神籤</h2>
+
+<button onclick="fortune()">
+御神籤を引く
+</button>
+
+<p id="fortune" aria-live="polite"></p>
+
+</section>
+
+<section id="history">
+
+<h2>御由緒</h2>
+
+<p>
+血雨神社は、昼と夜の狭間に鎮座すると伝えられる社である。
+</p>
+
+<p>
+御祭神ユーヤケコヤケは、夕焼けと常夜の境界を司るものとして祀られている。
+</p>
+
+<p>
+古来、空が異様な赤色に染まる現象は、御祭神の顕現の徴とされてきた。
+</p>
+
+<p>
+当社では紅き雫を象徴的な供物とし、黄昏の静寂に祈りを捧げる。
+</p>
+
+<p>
+夕闇の先に、御祭神は在す。
+</p>
+
+</section>
+
+<section id="seal">
+
+<h2>電子御朱印</h2>
+
+<div class="seal">
+  <small>奉拝</small><br>
+  血雨神社<br>
+  <small id="date"></small>
+</div>
+
+<p>
+<button onclick="saveSeal()">
+御朱印を画像保存
+</button>
+</p>
+
+</section>
+
+</main>
+
+<footer>
+
+<small>
+血雨神社<br>
+CHISAME JINJA<br><br>
+当サイトは創作世界の架空神社です。<br>
+奉納記録はご利用の端末に保存されます。
+</small>
+
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let count = 0n;
+
+try {
+  count = BigInt(
+    localStorage.getItem("chisame_count")
+    || localStorage.getItem("yuyami")
+    || "0"
+  );
+} catch(e) {}
+
+function update() {
+  $("count").textContent =
+    count.toLocaleString("ja-JP") + " 滴";
+}
+
+update();
+
+function offer(amount) {
+
+  count += BigInt(amount);
+
+  try {
+    localStorage.setItem(
+      "chisame_count",
+      String(count)
+    );
+  } catch(e) {}
+
+  update();
+
+  $("receipt").textContent =
+    "御供物を受理いたしました。";
+
+  for(let i = 0; i < 25; i++) {
+    rain();
+  }
+}
+
+function customOffer() {
+
+  const value = $("amount").value.trim();
+
+  if(!/^[0-9]+$/.test(value)
+    || BigInt(value) <= 0n) {
+
+    $("receipt").textContent =
+      "正しい奉納数をご入力ください。";
+
+    return;
+  }
+
+  offer(BigInt(value));
+
+  $("amount").value = "";
+}
+
+function rain() {
+
+  const drop = document.createElement("div");
+
+  drop.className = "rain";
+
+  drop.style.left =
+    Math.random() * 100 + "vw";
+
+  drop.style.animationDuration =
+    (1 + Math.random() * 3) + "s";
+
+  document.body.appendChild(drop);
+
+  setTimeout(() => drop.remove(), 4500);
+}
+
+setInterval(rain, 700);
+
+function pray() {
+
+  $("prayer").textContent =
+    "御参拝を受理いたしました。黄昏の静寂を。";
+
+  try {
+
+    const audio = new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+
+    [660, 990, 1320].forEach((frequency, i) => {
+
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+
+      gain.gain.setValueAtTime(
+        0.08 / (i + 1),
+        audio.currentTime
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audio.currentTime + 2
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+
+      oscillator.start();
+      oscillator.stop(audio.currentTime + 2);
+
+    });
+
+    setTimeout(() => audio.close(), 2300);
+
+  } catch(e) {}
+}
+
+const oracles = [
+  "夕焼けは、夜が見る夢である。",
+  "影にもまた、帰る場所がある。",
+  "天の赤は、忘却の色である。",
+  "汝の知らぬ空が、汝を知っている。",
+  "黄昏に名を与えてはならぬ。",
+  "沈む太陽は、消滅したのではない。",
+  "夜の底にも、微かな光は残る。",
+  "忘れられたものは、夕闇に眠る。",
+  "世界はまだ、目を閉じている。",
+  "赤き雨の向こうに、静寂がある。",
+  "昨日の空は、二度と戻らぬ。",
+  "常夜にも終わりは訪れる。",
+  "汝の影は、汝よりも古い。",
+  "空の裂け目より、黄昏が零れる。"
+];
+
+function oracle() {
+
+  $("message").textContent =
+    oracles[
+      Math.floor(Math.random() * oracles.length)
+    ];
+}
+
+const fortunes = [
+  "血雨大吉 ― 新たな可能性が訪れる。",
+  "黄昏吉 ― 静寂の中に答えあり。",
+  "常夜吉 ― 今は休息を取るべし。",
+  "薄明吉 ― 小さな変化を慈しむべし。",
+  "残照末吉 ― 焦らず時を待つべし。",
+  "影凶 ― 今日は無理をせず過ごすべし。",
+  "夕闇大吉 ― 未知の世界に縁あり。"
+];
+
+function fortune() {
+
+  $("fortune").textContent =
+    fortunes[
+      Math.floor(Math.random() * fortunes.length)
+    ];
+}
+
+$("date").textContent =
+  new Date().toLocaleDateString("ja-JP", {
+    era: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+
+function saveSeal() {
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = 600;
+  canvas.height = 800;
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#e8d8b8";
+  ctx.fillRect(0, 0, 600, 800);
+
+  ctx.strokeStyle = "#a62a26";
+  ctx.lineWidth = 12;
+  ctx.strokeRect(45, 45, 510, 710);
+
+  ctx.fillStyle = "#a62a26";
+  ctx.textAlign = "center";
+
+  ctx.font = "40px serif";
+  ctx.fillText("奉拝", 300, 150);
+
+  ctx.font = "72px serif";
+  ctx.fillText("血雨神社", 300, 340);
+
+  ctx.font = "30px serif";
+  ctx.fillText("御祭神", 300, 430);
+  ctx.fillText("ユーヤケコヤケ", 300, 480);
+
+  ctx.fillText($("date").textContent, 300, 650);
+
+  const link = document.createElement("a");
+
+  link.href = canvas.toDataURL("image/png");
+  link.download = "chisame-goshuin.png";
+  link.click();
+}
+
+</script>
+
+</body>
+</html>
